@@ -30,6 +30,18 @@
       className: "matchmaking",
       address: "CbXon1e9YuLVNB9pwkg1TYN7s5c8beoLX8RgGFXavZSn",
     },
+    {
+      // Only public transactions
+      label: "game",
+      className: "game",
+      address: "9W4Z191SodqHL1WhvGGSFG3BSdEN96fnuRQ9PCwKgtiz",
+      endpoints: [
+        {
+          label: "TEE",
+          url: "https://mainnet-tee.magicblock.app",
+        },
+      ],
+    },
   ];
 
   const listEl = document.getElementById("transaction-feed-list");
@@ -330,8 +342,10 @@
     isRefreshing = true;
 
     try {
-      const requests = RPC_ENDPOINTS.flatMap((endpoint) =>
-        PROGRAMS.map((program) => fetchProgramTransactions(endpoint, program))
+      const requests = PROGRAMS.flatMap((program) =>
+        (program.endpoints || RPC_ENDPOINTS).map((endpoint) =>
+          fetchProgramTransactions(endpoint, program)
+        )
       );
 
       const results = await Promise.allSettled(requests);
