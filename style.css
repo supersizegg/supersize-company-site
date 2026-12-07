@@ -314,9 +314,9 @@ h3 {
   color: var(--ink-2);
   text-wrap: pretty;
 }
-/* Two sentences here: a little wider so the second starts on the first line */
+/* Two sentences here: narrow enough that they wrap as one paragraph, like the panel beside it */
 .panel--slime .panel-sub {
-  max-width: 18rem;
+  max-width: 13em;
 }
 .panel-cta {
   margin-top: auto;
@@ -639,7 +639,8 @@ h3 {
   .panel h2 {
     font-size: clamp(1.9rem, 4.4vw, 3.2rem);
   }
-  .panel-sub {
+  .panel-sub,
+  .panel--slime .panel-sub {
     max-width: 20rem;
   }
   .tableau {
