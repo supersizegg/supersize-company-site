@@ -314,6 +314,10 @@ h3 {
   color: var(--ink-2);
   text-wrap: pretty;
 }
+/* Two sentences here: a little wider so the second starts on the first line */
+.panel--slime .panel-sub {
+  max-width: 18rem;
+}
 .panel-cta {
   margin-top: auto;
   pointer-events: auto;
