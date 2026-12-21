@@ -1,12 +1,12 @@
 :root {
-  --bg: #010e07;
-  --surface: #03130b;
-  --panel: #0a2a18;
-  --ink: #f1f2f0;
-  --ink-2: #b5b8b7;
-  --muted: #929695;
-  --line: #22332a;
-  --lime: #c8ed78;
+  --bg: #0d0a16;
+  --surface: #120f1d;
+  --panel: #1a1528;
+  --ink: #f3f2f6;
+  --ink-2: #b8b5c2;
+  --muted: #928f9e;
+  --line: #2c2839;
+  --lemon: #fffa0a;
 
   --radius: 28px;
   --container: 1360px;
@@ -90,7 +90,7 @@ h3 {
 }
 .btn-dark:hover,
 .btn-light:hover {
-  background: #d7d9d5;
+  background: #dad8e0;
 }
 
 /* ---------- Nav ---------- */
@@ -98,7 +98,7 @@ h3 {
   position: sticky;
   top: 0;
   z-index: 50;
-  background: rgba(1, 14, 7, 0.88);
+  background: rgba(13, 10, 22, 0.88);
   backdrop-filter: saturate(160%) blur(12px);
   -webkit-backdrop-filter: saturate(160%) blur(12px);
 }
@@ -111,11 +111,19 @@ h3 {
 .brand {
   display: inline-flex;
   align-items: center;
+  gap: 10px;
   flex-shrink: 0;
 }
-.brand-wordmark {
-  width: 168px;
-  height: auto;
+.brand-mark {
+  width: auto;
+  height: 30px;
+}
+.brand-name {
+  font-size: 1.4rem;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--ink);
 }
 
 /* ---------- Hero ---------- */
@@ -133,17 +141,17 @@ h3 {
   container-type: inline-size;
 }
 .hero h1 {
-  /* Fit both headline lines within the heading's actual column width. */
-  font-size: min(clamp(2.25rem, 5.6vw, 5rem), 8.8cqi);
+  /* One line where it fits; on narrow screens the cqi cap keeps each sentence within the column. */
+  font-size: min(clamp(2.25rem, 5.6vw, 5rem), 11.5cqi);
   line-height: 1;
   /* Tight display tracking, with the word gaps it eats given back */
   letter-spacing: -0.03em;
   word-spacing: 0.06em;
-  white-space: nowrap;
 }
-/* Rubik's r runs into a following t at display sizes; open that one pair */
-.hero h1 .pair-open {
-  letter-spacing: 0.015em;
+/* Each sentence stays whole, so the headline only ever breaks between the two */
+.hero h1 span {
+  display: inline-block;
+  white-space: nowrap;
 }
 .hero-lede {
   max-width: 30rem;
@@ -284,7 +292,7 @@ h3 {
 /* Soft scrim behind the copy so text stays legible over artwork */
 .panel--supersize .panel-copy,
 .panel--slime .panel-copy {
-  background: radial-gradient(75% 85% at 0% 0%, rgba(10, 42, 24, 0.9) 0%, rgba(10, 42, 24, 0.45) 50%, transparent 75%);
+  background: radial-gradient(75% 85% at 0% 0%, rgba(26, 21, 40, 0.9) 0%, rgba(26, 21, 40, 0.45) 50%, transparent 75%);
 }
 .panel--solitaire .panel-copy {
   background: radial-gradient(75% 85% at 0% 0%, rgba(12, 52, 37, 0.85) 0%, rgba(12, 52, 37, 0.4) 50%, transparent 75%);
@@ -329,9 +337,9 @@ h3 {
   height: 46px;
   margin-top: auto;
   padding: 0 22px;
-  border: 1px solid rgba(241, 242, 240, 0.32);
+  border: 1px solid rgba(243, 242, 246, 0.32);
   border-radius: 999px;
-  background: rgba(1, 14, 7, 0.55);
+  background: rgba(13, 10, 22, 0.55);
   font-size: 0.95rem;
   white-space: nowrap;
 }
@@ -346,10 +354,10 @@ h3 {
 /* ---------- Fair play ---------- */
 .fair {
   /* Charcoal band; the feed card inside keeps its own original colours */
-  --surface: #171e1b;
-  --ink: #f1f2f0;
-  --ink-2: #b5b8b7;
-  --muted: #929695;
+  --surface: #191621;
+  --ink: #f3f2f6;
+  --ink-2: #b8b5c2;
+  --muted: #928f9e;
   --line: rgba(255, 255, 255, 0.11);
   padding: clamp(80px, 10vw, 136px) 0;
   background: var(--surface);
@@ -387,7 +395,7 @@ h3 {
   gap: 14px;
   padding: clamp(18px, 2.4vw, 26px);
   border-radius: var(--radius);
-  background: #0d120f;
+  background: #0d0a16;
   color: #e9eaee;
   min-width: 0;
 }
@@ -419,8 +427,8 @@ h3 {
   gap: 7px;
   padding: 6px 11px;
   border-radius: 999px;
-  background: rgba(200, 237, 120, 0.12);
-  color: #c8ed78;
+  background: rgba(255, 250, 10, 0.12);
+  color: var(--lemon);
   font-size: 0.78rem;
   font-weight: 400;
   line-height: 1;
@@ -595,13 +603,14 @@ h3 {
 .footer a:hover {
   color: var(--ink);
 }
-.footer .brand-wordmark {
-  opacity: 0.78;
-  transition: opacity 200ms ease;
+/* The mark keeps its full colour; only the name sits back with the footer text */
+.footer .brand-name {
+  color: var(--ink-2);
+  transition: color 200ms ease;
 }
-.footer .brand:hover .brand-wordmark,
-.footer .brand:focus-visible .brand-wordmark {
-  opacity: 1;
+.footer .brand:hover .brand-name,
+.footer .brand:focus-visible .brand-name {
+  color: var(--ink);
 }
 .footer-bottom {
   display: flex;
@@ -660,8 +669,11 @@ h3 {
   }
 }
 @media (max-width: 640px) {
-  .brand-wordmark {
-    width: 144px;
+  .brand-mark {
+    height: 26px;
+  }
+  .brand-name {
+    font-size: 1.25rem;
   }
   .panel {
     aspect-ratio: 3 / 4;
@@ -699,7 +711,7 @@ h3 {
   }
   .panel--supersize .panel-copy,
   .panel--slime .panel-copy {
-    background: linear-gradient(180deg, rgba(10, 42, 24, 0.95) 0%, rgba(10, 42, 24, 0.75) 40%, transparent 65%);
+    background: linear-gradient(180deg, rgba(26, 21, 40, 0.95) 0%, rgba(26, 21, 40, 0.75) 40%, transparent 65%);
   }
   .panel--solitaire .panel-copy {
     background: linear-gradient(180deg, rgba(12, 52, 37, 0.95) 0%, rgba(12, 52, 37, 0.6) 40%, transparent 65%);
