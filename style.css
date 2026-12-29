@@ -320,6 +320,10 @@ h3 {
   color: var(--ink-2);
   text-wrap: pretty;
 }
+/* No title above it: start at the panel's own padding */
+.panel-sub:first-child {
+  margin-top: 0;
+}
 .panel-actions {
   display: flex;
   flex-wrap: wrap;
@@ -340,13 +344,6 @@ h3 {
   background: rgba(13, 10, 22, 0.55);
   font-size: 0.95rem;
   white-space: nowrap;
-}
-/* Whole panel is clickable via the CTA */
-.panel-cta::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
 }
 
 /* ---------- Fair play ---------- */
