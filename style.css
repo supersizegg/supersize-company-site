@@ -339,8 +339,14 @@ h3 {
   background: var(--lemon);
   font-weight: 500;
 }
-.android-download:hover {
+.android-download[href]:hover {
   background: #fff875;
+}
+.android-download[aria-disabled="true"] {
+  background: #595860;
+  color: #e0dfe5;
+  cursor: not-allowed;
+  transform: none;
 }
 .panel-cta:focus-visible {
   outline: 3px solid white;
